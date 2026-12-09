@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")})();document.documentElement.className+=" js";setTimeout(function(){if(!window.__rv)document.documentElement.classList.remove("js")},3000);</script>
+  <title>Zeeshan Rafiq | Flutter App Developer</title>
+  <meta name="description" content="Portfolio of Zeeshan Rafiq, Flutter app developer and Software Engineering student at IUB, Pakistan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+/* ===== Creepy chatbot ===== */
+.creepy-btn {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  animation: creepy-float 3.2s ease-in-out infinite;
+}
+.creepy-btn svg {
+  width: 52px;
+  height: 52px;
+  border: 4px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  background: var(--paper);
+}
+.creepy-label { display: none;
+  font-family: var(--head);
+  font-size: 9px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 5px 7px;
+}
+.creepy-btn:hover svg { box-shadow: 2px 2px 0 var(--ink); transform: translate(3px, 3px); }
+.creepy-btn.hide { display: none; }
+@keyframes creepy-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@media (prefers-reduced-motion: reduce) { .creepy-btn { animation: none; } }
+
+.creepy-box {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 30;
+  width: 340px;
+  max-width: calc(100vw - 24px);
+  height: 480px;
+  max-height: calc(100vh - 36px);
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+  font-size: 22px;
+}
+.creepy-box[hidden] { display: none; }
+.creepy-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--ink);
+  color: #4caf50;
+  padding: 10px 12px;
+  font-family: var(--head);
+  font-size: 12px;
+}
+.creepy-head button {
+  font-family: var(--head);
+  font-size: 12px;
+  background: #4caf50;
+  color: var(--ink);
+  border: none;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+.creepy-log { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.msg { padding: 8px 10px; border: 3px solid var(--ink); line-height: 1.2; max-width: 88%; word-wrap: break-word; overflow-wrap: anywhere; }
+.msg.bot { align-self: flex-start; background: #e3efd8; }
+.msg.me { align-self: flex-end; background: var(--ink); color: var(--paper); }
+.creepy-suggest { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 8px; }
+.creepy-suggest button {
+  font-family: var(--body);
+  font-size: 18px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  padding: 2px 8px;
+  cursor: pointer;
+}
+.creepy-suggest button:hover { background: var(--ink); color: var(--paper); }
+.creepy-form { display: flex; border-top: 4px solid var(--ink); }
+.creepy-form input {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--body);
+  font-size: 22px;
+  border: none;
+  padding: 10px;
+  outline: none;
+  background: var(--paper);
+  color: var(--ink);
+}
+.creepy-form button {
+  font-family: var(--head);
+  font-size: 11px;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  padding: 0 14px;
+  cursor: pointer;
+}
+
+/* thought bubble: pixel cloud with a trail of blocks down to the creeper */
+.creepy-bubble {
+  position: fixed;
+  right: 22px;
+  bottom: 132px;
+  z-index: 19;
+  max-width: 250px;
+  background: #fffdf3;
+  padding: 14px 32px 16px 18px;
+  font-family: var(--body);
+  font-size: 23px;
+  line-height: 1.05;
+  color: var(--ink);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity .4s steps(4), transform .4s steps(4);
+  /* notched pixel outline + soft green lip at the bottom */
+  box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink),
+              inset 0 -6px 0 0 #dcebc9;
+}
+.creepy-bubble.show { opacity: 1; transform: none; pointer-events: auto; animation: bubble-bob 2.4s steps(2) infinite; }
+@keyframes bubble-bob { 50% { transform: translateY(-4px); } }
+.creepy-bubble:hover { background: #fff; }
+
+/* cloud puffs on top (they cover the top outline where they sit) */
+.creepy-bubble::before, .creepy-bubble::after {
+  content: "";
+  position: absolute;
+  background: #fffdf3;
+}
+.creepy-bubble::before { left: 20px; top: -16px; width: 44px; height: 16px;
+  box-shadow: 0 -4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink); }
+.creepy-bubble::after { right: 34px; top: -26px; width: 56px; height: 26px;
+  box-shadow: 0 -4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink); }
+.creepy-bubble:hover::before, .creepy-bubble:hover::after { background: #fff; }
+
+.creepy-bubble .bt b { color: var(--btn); font-weight: normal; }
+.creepy-bubble .bt::after {
+  content: ""; display: inline-block; width: .5em; height: .85em; margin-left: 4px;
+  background: var(--acc); vertical-align: -2px; animation: blink 1s steps(1) infinite;
+}
+.creepy-bubble .bx {
+  position: absolute; top: 4px; right: 8px;
+  font-family: var(--head); font-size: 10px;
+  background: none; border: none; cursor: pointer; color: var(--ink);
+}
+.creepy-bubble .bx:hover { color: var(--btn); }
+
+/* trail of pixel blocks: big, medium, small, pointing at the creeper */
+.creepy-bubble .d { position: absolute; background: #fffdf3; border: 3px solid var(--ink); }
+.creepy-bubble .d1 { width: 16px; height: 16px; right: 44px; bottom: -30px; }
+.creepy-bubble .d2 { width: 11px; height: 11px; right: 48px; bottom: -46px; }
+.creepy-bubble .d3 { width: 7px;  height: 7px;  right: 51px; bottom: -58px; }
+.creepy-btn:hover { animation-play-state: paused; }
+
+@media (max-width: 480px) { .creepy-bubble { max-width: calc(100vw - 110px); font-size: 20px; } }
+@media (prefers-reduced-motion: reduce) { .creepy-bubble.show, .creepy-bubble .bt::after { animation: none; } }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <header class="nav">
+    <a href="#home" class="logo">ZR<span class="blink">_</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">MENU</button>
+    <nav id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Light / Dark"><svg class="ic-sun" viewBox="0 0 8 8" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="4" height="4"/><rect x="3" y="0" width="2" height="1"/><rect x="3" y="7" width="2" height="1"/><rect x="0" y="3" width="1" height="2"/><rect x="7" y="3" width="1" height="2"/><rect x="1" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/></svg><svg class="ic-moon" viewBox="0 0 8 8" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="2" y="0" width="4" height="1"/><rect x="1" y="1" width="3" height="1"/><rect x="0" y="2" width="3" height="3"/><rect x="0" y="5" width="4" height="1"/><rect x="1" y="6" width="6" height="1"/><rect x="2" y="7" width="4" height="1"/><rect x="5" y="5" width="2" height="1"/></svg></button>
+  </header>
+
+  <main>
+
+    <!-- ========== HOME ========== -->
+    <section id="home" class="hero">
+      <div class="hero-text">
+        <p class="tag" id="tag" aria-label="Hello world"><span id="tagText">&gt; HELLO WORLD</span><span class="cursor" aria-hidden="true"></span></p>
+        <h1>I'm Zeeshan Rafiq</h1>
+        <h2>Flutter &amp; App Developer</h2>
+        <p class="lead">
+          I build clean, fast and useful mobile apps for real businesses and real people.
+        </p>
+        <div class="btn-row">
+          <a class="btn" href="#projects">View Projects</a>
+          <a class="btn btn-alt" href="cv.pdf" download="Zeeshan-Rafiq-CV.pdf">Download CV</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <!-- PHOTO: same folder mein ZeeshanRafiq-PP.jpeg naam ki file honi chahiye -->
+        <div class="photo-box">
+          <img src="ZeeshanRafiq-PP.jpeg" alt="Zeeshan Rafiq" onerror="this.style.display='none'">
+          <span class="photo-fallback">ZR</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section id="about">
+      <h2 class="title">About Me</h2>
+      <div class="box">
+        <p>
+          Hi, I'm Zeeshan, a Flutter developer and a Software Engineering student at IUB.
+          I love turning ideas into working mobile apps with a smooth look and solid logic.
+        </p>
+        <p>
+          I work on both personal projects and paid client work, from bill checking apps
+          to inventory and dairy management systems. I care about clear communication,
+          clean code and delivering apps that people actually enjoy using.
+          I'm always learning, and always open to new projects.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========== SKILLS ========== -->
+    <section id="skills">
+      <h2 class="title">Skills</h2>
+
+      <h3 class="sub">Mobile &amp; Desktop</h3>
+      <div class="chips">
+        <span>Flutter</span>
+        <span>Dart</span>
+        <span>Android Apps</span>
+        <span>Windows Desktop Layouts</span>
+        <span>Responsive UI</span>
+      </div>
+
+      <h3 class="sub">Backend &amp; Data</h3>
+      <div class="chips">
+        <span>Firebase</span>
+        <span>Cloud Firestore</span>
+        <span>Push Notifications (FCM)</span>
+        <span>SQLite (sqflite)</span>
+        <span>REST APIs</span>
+        <span>Dio &amp; Web Scraping</span>
+        <span>Offline-First Apps</span>
+      </div>
+
+      <h3 class="sub">Tools &amp; Other</h3>
+      <div class="chips">
+        <span>Git &amp; GitHub</span>
+        <span>GitHub Pages</span>
+        <span>Python</span>
+        <span>AI-Assisted Development</span>
+        <span>Clean Code</span>
+      </div>
+    </section>
+
+    <!-- ========== PROJECTS ========== -->
+    <section id="projects">
+      <h2 class="title">Projects</h2>
+
+      <h3 class="sub">Personal Projects</h3>
+      <div class="grid">
+        <article class="card">
+          <h4>PITC Bill Viewer</h4>
+          <p>A free app to check electricity bills online for Pakistani power companies like MEPCO, LESCO, FESCO and more. Handles the captcha and saves bills for offline viewing.</p>
+          <p class="stack">Flutter &bull; Dart</p>
+          <a class="link" href="https://github.com/xeecode/pitc-bill-viewer" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+        </article>
+        <article class="card">
+          <h4>SNGPL Gas Bill Viewer</h4>
+          <p>A simple app to check SNGPL gas bills online quickly, just by entering the consumer details. Live now, anyone can download it from GitHub.</p>
+          <p class="stack">Flutter &bull; Dart</p>
+          <a class="link" href="https://github.com/xeecode/sngpl-gas-bill-viewer" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+        </article>
+        <article class="card">
+          <h4>Moto-Repair</h4>
+          <p>An inventory system for a motorcycle repair and spare parts shop, made to help the shopkeeper track stock and repair work.</p>
+          <p class="stack">Flutter &bull; Dart &bull; SQLite</p>
+          <a class="link" href="https://github.com/xeecode/Moto-Repair" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+        </article>
+      </div>
+
+      <h3 class="sub">Client Projects</h3>
+      <div class="grid">
+        <article class="card">
+          <h4>YT Manager</h4>
+          <span class="badge">In Progress</span>
+          <p>A dashboard for a client's YouTube channel. It organizes channel data and builds timelines, like a simple YouTube Studio for managing and reviewing the channel (no uploading).</p>
+          <p class="stack">Flutter &bull; Dart</p>
+          <span class="link muted">Private client project</span>
+        </article>
+        <article class="card">
+          <h4>Milk Dairy Dual App System</h4>
+          <span class="badge">Completed</span>
+          <p>Two connected apps for a milk dairy. The admin app sets up and manages deliveries. The customer app shows daily milk details, charges, delivery notifications, balance and online receipts.</p>
+          <p class="stack">Flutter &bull; Dart &bull; Admin + Customer App</p>
+          <span class="link muted">Private client project</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== EDUCATION ========== -->
+    <section id="education">
+      <h2 class="title">Education</h2>
+      <div class="box">
+        <h4>The Islamia University of Bahawalpur (IUB)</h4>
+        <p>BS Software Engineering, currently in the 5th semester.</p>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section id="contact">
+      <h2 class="title">Let's Work Together</h2>
+      <p class="lead center">Need an app built? Find me on these platforms or send me an email.</p>
+      <div class="btn-row center-row">
+        <a class="btn brand brand-github" href="https://github.com/xeecode" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a>
+        <a class="btn brand brand-linkedin" href="https://www.linkedin.com/in/zeeshan-rafiq-646a9a307" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn</span></a>
+        <a class="btn brand brand-upwork" href="https://www.upwork.com/freelancers/~015288e1fa213f4e35" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.548-1.405-.002-2.543-1.143-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/></svg><span>Upwork</span></a>
+      </div>
+      <p class="center mail">Email: <a href="mailto:imzeeshanrafiq@outlook.com">imzeeshanrafiq@outlook.com</a></p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Zeeshan Rafiq. Built with love and pixels.</p>
+  </footer>
+
+  <!-- ========== CREEPY CHATBOT ========== -->
+  <div id="creepyBubble" class="creepy-bubble" role="status"><span class="bt"><b>Ssss...</b> I'm Creepy! Any questions?</span><button class="bx" aria-label="Dismiss">X</button><i class="d d1"></i><i class="d d2"></i><i class="d d3"></i></div>
+  <button id="creepyBtn" class="creepy-btn" aria-label="Ask Creepy">
+    <svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+      <rect width="8" height="8" fill="#4caf50"/>
+      <g fill="#0b3d0b">
+        <rect x="1" y="2" width="2" height="2"/><rect x="5" y="2" width="2" height="2"/>
+        <rect x="3" y="4" width="2" height="1"/>
+        <rect x="2" y="5" width="4" height="2"/>
+      </g>
+      <g fill="#4caf50"><rect x="3" y="6" width="2" height="1"/></g>
+    </svg>
+    <span class="creepy-label">Ask me!</span>
+  </button>
+
+  <div id="creepyBox" class="creepy-box" hidden>
+    <div class="creepy-head">
+      <strong>CREEPY</strong>
+      <button id="creepyClose" aria-label="Close">X</button>
+    </div>
+    <div id="creepyLog" class="creepy-log"></div>
+    <div id="creepyChips" class="creepy-suggest"></div>
+    <form id="creepyForm" class="creepy-form" autocomplete="off">
+      <input id="creepyInput" type="text" placeholder="Ask about Zeeshan..." maxlength="200">
+      <button type="submit">SEND</button>
+    </form>
+  </div>
+
+
+  <script type="text/plain" id="creepyPy">
+"""Creepy - a tiny rule-based chatbot that answers questions about Zeeshan.
+Runs in the browser through Pyodide (see the script at the bottom of index.html). Pure Python, no libraries.
+To teach Creepy something new: add an entry to INTENTS (keywords + answer)."""
+
+import re
+
+EMAIL = "imzeeshanrafiq@outlook.com"
+GITHUB = "https://github.com/xeecode"
+UPWORK = "https://www.upwork.com/freelancers/~015288e1fa213f4e35"
+LINKEDIN = "https://www.linkedin.com/in/zeeshan-rafiq-646a9a307"
+
+# Each intent: (name, keywords, answer). Keywords match whole words,
+# phrases (with a space) match anywhere. Roman Urdu keywords are included.
+INTENTS = [
+    ("greet", ["hi", "hello", "hey", "salam", "assalam", "aoa", "hola"],
+     "Ssssss... Hi! I'm Creepy. Ask me anything about Zeeshan: his skills, projects, education or how to hire him."),
+
+    ("creepy", ["creepy", "your name", "who are you", "tum kon", "aap kon"],
+     "I'm Creepy, the creeper who lives on this page. I explode... with information about Zeeshan, not TNT."),
+
+    ("about", ["about", "who is zeeshan", "who is he", "introduce", "introduction", "bio", "biodata", "kon hai", "kaun hai", "kon hain"],
+     "Zeeshan Rafiq is a Flutter app developer and a Software Engineering student at IUB. He builds clean, fast and useful apps for real businesses and real people, both personal projects and paid client work."),
+
+    ("skills", ["skill", "skills", "tech", "stack", "technology", "technologies", "know", "good at", "expertise"],
+     "Mobile: Flutter, Dart, Android, Windows desktop layouts. Backend and data: Firebase, Firestore, FCM push notifications, SQLite, REST APIs, Dio and web scraping. Tools: Git and GitHub, Python, clean code and AI-assisted development."),
+
+    ("flutter", ["flutter", "dart"],
+     "Flutter and Dart are Zeeshan's main tools. He has shipped apps for Android and built proper desktop layouts for Windows, all from one codebase."),
+
+    ("firebase", ["firebase", "firestore", "fcm", "notification", "notifications"],
+     "Zeeshan uses Firebase Firestore as a backend and FCM for push notifications. The Milk Dairy system uses both."),
+
+    ("python", ["python", "chatbot", "bot"],
+     "I'm written in Python! A small rule-based bot that runs right here in your browser using Pyodide. Zeeshan also uses Python alongside his Flutter work."),
+
+    ("projects", ["project", "projects", "work", "portfolio", "built", "made", "apps", "app", "kaam"],
+     "Zeeshan's personal projects: PITC Bill Viewer, SNGPL Gas Bill Viewer and Moto-Repair. Client projects: YT Manager (in progress) and the Milk Dairy dual app system. Ask me about any of them."),
+
+    ("pitc", ["pitc", "electricity", "mepco", "lesco", "fesco", "bijli", "light bill"],
+     "PITC Bill Viewer is a free app to check electricity bills for Pakistani power companies like MEPCO, LESCO and FESCO. It runs on-device so portal blocking doesn't stop it, handles the captcha, saves bills for offline viewing and shows PAID / UNPAID status. Code: https://github.com/xeecode/pitc-bill-viewer"),
+
+    ("sngpl", ["sngpl", "gas"],
+     "SNGPL Gas Bill Viewer is live! It checks SNGPL gas bills quickly from just the consumer details, and anyone can download it from GitHub: https://github.com/xeecode/sngpl-gas-bill-viewer"),
+
+    ("yt", ["youtube", "yt", "analytics", "channel", "manager"],
+     "YT Manager is an in-progress client project: a dashboard for a YouTube channel that organizes channel data and builds timelines, like a simple YouTube Studio (no uploading)."),
+
+    ("dairy", ["dairy", "milk", "doodh", "gawala"],
+     "The Milk Dairy Dual App System is a client project with an admin app and a customer app. It covers daily delivery logging, monthly billing, balances, OTP login, push notifications and online receipts."),
+
+    ("moto", ["moto", "motorcycle", "bike", "repair", "inventory", "pos", "shop"],
+     "Moto-Repair is an offline inventory and point-of-sale system for a motorcycle repair and spare parts shop, built with Flutter and SQLite. Code: https://github.com/xeecode/Moto-Repair"),
+
+    ("education", ["education", "study", "studying", "university", "iub", "semester", "degree", "student", "parhta", "parhai"],
+     "Zeeshan studies BS Software Engineering at The Islamia University of Bahawalpur (IUB), currently in the 5th semester."),
+
+    ("location", ["where", "location", "live", "city", "country", "pakistan", "kahan"],
+     "Zeeshan is from Pakistan and studies at IUB in Bahawalpur."),
+
+    ("hire", ["hire", "hiring", "freelance", "freelancer", "upwork", "available", "client", "job", "rate", "price", "cost"],
+     "Yes, Zeeshan is open to new projects! You can find him on Upwork (" + UPWORK + ") or email " + EMAIL + "."),
+
+    ("contact", ["contact", "email", "mail", "reach", "linkedin", "github", "social", "raabta"],
+     "Email: " + EMAIL + ". GitHub: " + GITHUB + ". LinkedIn: " + LINKEDIN + ". Upwork: " + UPWORK + "."),
+
+    ("cv", ["cv", "resume"],
+     "You can use the Download CV button at the top of the page."),
+
+    ("thanks", ["thanks", "thank", "thx", "shukriya", "shukria"],
+     "Anytime! Ssssss... I mean, you're welcome."),
+
+    ("bye", ["bye", "goodbye", "allah hafiz", "khuda hafiz"],
+     "Bye! Don't forget to check out the projects before you go."),
+]
+
+GENERIC = {"about", "projects", "greet", "location"}
+
+FALLBACK = ("Hmm, I don't know that one yet. Try asking about Zeeshan's skills, projects, "
+            "education, or how to contact him.")
+
+
+def _words(text):
+    return re.findall(r"[a-z0-9']+", text.lower())
+
+
+def reply(text):
+    text = (text or "").strip()
+    if not text:
+        return "Say something, I won't explode. Probably."
+    lowered = text.lower()
+    words = set(_words(text))
+    best_score, best_answer = 0, FALLBACK
+    for name, keywords, answer in INTENTS:
+        weight = 1 if name in GENERIC else 3  # specific topics beat generic ones
+        score = 0
+        for kw in keywords:
+            if " " in kw:
+                if kw in lowered:
+                    score += weight * 2
+            elif kw in words:
+                score += weight
+        if score > best_score:
+            best_score, best_answer = score, answer
+    return best_answer
+</script>
+  <script>
+// Creepy: floating creeper chatbot. The brain is chatbot.py, run in-browser with Pyodide.
+(function () {
+  var btn = document.getElementById('creepyBtn');
+  var box = document.getElementById('creepyBox');
+  var close = document.getElementById('creepyClose');
+  var log = document.getElementById('creepyLog');
+  var form = document.getElementById('creepyForm');
+  var input = document.getElementById('creepyInput');
+  var chips = document.getElementById('creepyChips');
+  var replyFn = null, loading = null, greeted = false;
+
+  var SUGGESTIONS = ['Who is Zeeshan?', 'Skills', 'Projects', 'Education', 'How to hire him?'];
+
+  function add(who, text) {
+    var d = document.createElement('div');
+    d.className = 'msg ' + who;
+    d.textContent = text;
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+    return d;
+  }
+
+  function loadScript(src) {
+    return new Promise(function (res, rej) {
+      var s = document.createElement('script');
+      s.src = src; s.onload = res; s.onerror = rej;
+      document.head.appendChild(s);
+    });
+  }
+
+  function loadBrain() {
+    if (loading) return loading;
+    loading = loadScript('https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js')
+      .then(function () { return loadPyodide(); })
+      .then(function (py) {
+        return fetch('chatbot.py').then(function (r) {
+          if (!r.ok) throw new Error('chatbot.py not found');
+          return r.text();
+        }).catch(function () {
+          // opened as a local file: fall back to the inline copy of chatbot.py
+          return document.getElementById('creepyPy').textContent;
+        }).then(function (code) {
+          py.runPython(code);
+          replyFn = py.globals.get('reply');
+        });
+      });
+    return loading;
+  }
+
+  function ask(text) {
+    text = text.trim();
+    if (!text) return;
+    add('me', text);
+    var wait = add('bot', replyFn ? '...' : 'Creepy is waking up (first time takes a few seconds)...');
+    loadBrain().then(function () {
+      wait.textContent = replyFn(text);
+      log.scrollTop = log.scrollHeight;
+    }).catch(function () {
+      wait.textContent = 'Ouch, my Python brain failed to load. Check your internet, or open the site from GitHub Pages instead of a local file.';
+    });
+  }
+
+  function openBox() {
+    box.hidden = false;
+    btn.classList.add('hide');
+    if (!greeted) {
+      greeted = true;
+      add('bot', "Ssssss... Hi! I'm Creepy. Ask me anything about Zeeshan.");
+      SUGGESTIONS.forEach(function (q) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.textContent = q;
+        b.addEventListener('click', function () { ask(q); });
+        chips.appendChild(b);
+      });
+      loadBrain().catch(function () {}); // warm up in background
+    }
+    input.focus();
+  }
+
+  var bubble = document.getElementById('creepyBubble');
+  function hideBubble() { bubbleDismissed = true; bubble.classList.remove('show'); }
+  var bubbleDismissed = false;
+  function scheduleBubble() {
+    setTimeout(function () { if (box.hidden && !bubbleDismissed) bubble.classList.add('show'); }, 2000);
+  }
+  if (document.readyState === 'complete') { scheduleBubble(); }
+  else { window.addEventListener('load', scheduleBubble); }
+  bubble.addEventListener('click', function (e) {
+    if (e.target.className === 'bx') { hideBubble(); } else { hideBubble(); openBox(); }
+  });
+
+  btn.addEventListener('click', function () { hideBubble(); openBox(); });
+  function closeBox() { box.hidden = true; btn.classList.remove('hide'); }
+  document.addEventListener('click', function (e) {
+    if (box.hidden) return;
+    if (box.contains(e.target) || btn.contains(e.target) || bubble.contains(e.target)) return;
+    closeBox();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) closeBox(); });
+  close.addEventListener('click', function () { box.hidden = true; btn.classList.remove('hide'); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    ask(input.value);
+    input.value = '';
+  });
+})();
+</script>
+
+  <script>
+    (function () {
+      window.__rv = true;
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // typing effect for the hello line (replays when you come back to the top)
+      var t = document.getElementById('tagText'), tagFull = t ? t.textContent : '', typer = null;
+      function typeTag() {
+        if (!t || reduce) return;
+        clearInterval(typer); var i = 0; t.textContent = '';
+        typer = setInterval(function () { t.textContent = tagFull.slice(0, ++i); if (i >= tagFull.length) clearInterval(typer); }, 85);
+      }
+      typeTag();
+
+      // hero: reset when it leaves the screen, play again when it comes back
+      var hero = document.getElementById('home');
+      if (hero && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          var r = es[0].intersectionRatio;
+          if (r === 0) { hero.classList.add('reset'); }
+          else if (r >= 0.3 && hero.classList.contains('reset')) {
+            hero.classList.remove('reset'); void hero.offsetWidth; typeTag();
+          }
+        }, { threshold: [0, 0.3] }).observe(hero);
+      }
+
+      // reveal on scroll: plays every time an item comes into view (scrolling down OR up)
+      var sel = ['.box','.card','.sub','.chips span','.mail','#contact .lead','#contact .btn-row'];
+      var items = document.querySelectorAll(sel.join(','));
+      function delayFor(el) {
+        var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
+        el.style.setProperty('--d', (idx % 4) * 0.1 + 's');
+      }
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            var el = e.target;
+            if (e.intersectionRatio >= 0.12) { delayFor(el); el.classList.add('in'); }
+            else if (e.intersectionRatio === 0) { el.classList.remove('in'); }
+          });
+        }, { threshold: [0, 0.12] });
+        items.forEach(function (el) { io.observe(el); });
+        // titles are clipped to a sliver before reveal, so they just need to touch the screen
+        var tio = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { e.target.classList.toggle('in', e.isIntersecting); });
+        }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+        document.querySelectorAll('.title').forEach(function (el) { tio.observe(el); });
+      } else {
+        items.forEach(function (el) { el.classList.add('in'); });
+        document.querySelectorAll('.title').forEach(function (el) { el.classList.add('in'); });
+      }
+
+      // highlight current section in the navbar
+      var links = {};
+      document.querySelectorAll('#navLinks a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+      if ('IntersectionObserver' in window) {
+        var spy = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting && links[e.target.id]) {
+              Object.keys(links).forEach(function (k) { links[k].classList.remove('active'); });
+              links[e.target.id].classList.add('active');
+            }
+          });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        Object.keys(links).forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
+      }
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var root = document.documentElement, tb = document.getElementById('themeBtn');
+      function label() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        tb.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      }
+      label();
+      tb.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        label();
+      });
+    })();
+  </script>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    var btn = document.getElementById('menuBtn');
+    var nav = document.getElementById('navLinks');
+    btn.addEventListener('click', function () { nav.classList.toggle('open'); });
+    nav.addEventListener('click', function () { nav.classList.remove('open'); });
+  </script>
+</body>
+</html>
