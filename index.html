@@ -177,7 +177,22 @@
 .creepy-bubble .d3 { width: 7px;  height: 7px;  right: 51px; bottom: -58px; }
 .creepy-btn:hover { animation-play-state: paused; }
 
-@media (max-width: 480px) { .creepy-bubble { max-width: calc(100vw - 110px); font-size: 20px; } }
+.creepy-bubble .short { display: none; }
+@media (max-width: 600px) {
+  .creepy-btn { right: 12px; bottom: 12px; }
+  .creepy-btn svg { width: 42px; height: 42px; border-width: 3px; box-shadow: 3px 3px 0 var(--ink); }
+  .creepy-bubble { right: 14px; bottom: 96px; max-width: 200px; padding: 8px 26px 10px 12px; font-size: 19px; }
+  .creepy-bubble .bt { white-space: nowrap; }
+  .creepy-bubble .long { display: none; }
+  .creepy-bubble .short { display: inline; }
+  .creepy-bubble::before { left: 12px; top: -12px; width: 26px; height: 12px; }
+  .creepy-bubble::after { right: 22px; top: -18px; width: 34px; height: 18px; }
+  .creepy-bubble .d1 { width: 12px; height: 12px; right: 28px; bottom: -22px; }
+  .creepy-bubble .d2 { width: 8px; height: 8px; right: 31px; bottom: -34px; }
+  .creepy-bubble .d3 { display: none; }
+  .creepy-box { left: 10px; right: 10px; bottom: 10px; width: auto; max-width: none;
+    height: calc(100vh - 20px); height: min(480px, calc(100dvh - 20px)); }
+}
 @media (prefers-reduced-motion: reduce) { .creepy-bubble.show, .creepy-bubble .bt::after { animation: none; } }
   </style>
 </head>
@@ -345,7 +360,7 @@
   </footer>
 
   <!-- ========== CREEPY CHATBOT ========== -->
-  <div id="creepyBubble" class="creepy-bubble" role="status"><span class="bt"><b>Ssss...</b> I'm Creepy! Any questions?</span><button class="bx" aria-label="Dismiss">X</button><i class="d d1"></i><i class="d d2"></i><i class="d d3"></i></div>
+  <div id="creepyBubble" class="creepy-bubble" role="status"><span class="bt"><b>Ssss...</b> <span class="long">I'm Creepy! Any questions?</span><span class="short">Ask me!</span></span><button class="bx" aria-label="Dismiss">X</button><i class="d d1"></i><i class="d d2"></i><i class="d d3"></i></div>
   <button id="creepyBtn" class="creepy-btn" aria-label="Ask Creepy">
     <svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
       <rect width="8" height="8" fill="#4caf50"/>
@@ -651,7 +666,15 @@ def reply(text):
   function hideBubble() { bubbleDismissed = true; bubble.classList.remove('show'); }
   var bubbleDismissed = false;
   function scheduleBubble() {
-    setTimeout(function () { if (box.hidden && !bubbleDismissed) bubble.classList.add('show'); }, 2000);
+    setTimeout(function () {
+      if (!box.hidden || bubbleDismissed) return;
+      bubble.classList.add('show');
+      // on phones the bubble can cover content, so it goes away after a few seconds or on the first scroll
+      if (window.matchMedia && matchMedia('(max-width: 600px)').matches) {
+        setTimeout(hideBubble, 7000);
+        window.addEventListener('scroll', function f() { hideBubble(); window.removeEventListener('scroll', f); }, { passive: true });
+      }
+    }, 2000);
   }
   if (document.readyState === 'complete') { scheduleBubble(); }
   else { window.addEventListener('load', scheduleBubble); }
