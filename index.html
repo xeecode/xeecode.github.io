@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")})();document.documentElement.className+=" js";setTimeout(function(){if(!window.__rv)document.documentElement.classList.remove("js")},3000);</script>
+  <script>document.documentElement.className+=" js";setTimeout(function(){if(!window.__rv)document.documentElement.classList.remove("js")},3000);</script>
   <title>Zeeshan Rafiq | Flutter App Developer</title>
   <meta name="description" content="Portfolio of Zeeshan Rafiq, Flutter app developer and Software Engineering student at IUB, Pakistan.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -194,7 +194,6 @@
       <a href="#education">Education</a>
       <a href="#contact">Contact</a>
     </nav>
-    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Light / Dark"><svg class="ic-sun" viewBox="0 0 8 8" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="4" height="4"/><rect x="3" y="0" width="2" height="1"/><rect x="3" y="7" width="2" height="1"/><rect x="0" y="3" width="1" height="2"/><rect x="7" y="3" width="1" height="2"/><rect x="1" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/></svg><svg class="ic-moon" viewBox="0 0 8 8" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="2" y="0" width="4" height="1"/><rect x="1" y="1" width="3" height="1"/><rect x="0" y="2" width="3" height="3"/><rect x="0" y="5" width="4" height="1"/><rect x="1" y="6" width="6" height="1"/><rect x="2" y="7" width="4" height="1"/><rect x="5" y="5" width="2" height="1"/></svg></button>
   </header>
 
   <main>
@@ -375,30 +374,54 @@
 
 
   <script type="text/plain" id="creepyPy">
-"""Creepy - a tiny rule-based chatbot that answers questions about Zeeshan.
+"""Creepy - a small rule-based chatbot that answers questions about Zeeshan.
 Runs in the browser through Pyodide (see the script at the bottom of index.html). Pure Python, no libraries.
-To teach Creepy something new: add an entry to INTENTS (keywords + answer)."""
+
+How it works
+  1. The message is cleaned and split into words.
+  2. Misspelled words are fixed ("linkdin" -> "linkedin") with difflib.
+  3. Every intent in INTENTS gets a score from its keywords; the best one answers.
+  4. If nothing matches, Creepy decides whether the question is off-topic, private or just unclear.
+To teach Creepy something new: add an entry to INTENTS (name, keywords, answer)."""
 
 import re
+import random
+import difflib
 
 EMAIL = "imzeeshanrafiq@outlook.com"
 GITHUB = "https://github.com/xeecode"
-UPWORK = "https://www.upwork.com/freelancers/~015288e1fa213f4e35"
 LINKEDIN = "https://www.linkedin.com/in/zeeshan-rafiq-646a9a307"
+UPWORK = "https://www.upwork.com/freelancers/~015288e1fa213f4e35"
 
-# Each intent: (name, keywords, answer). Keywords match whole words,
-# phrases (with a space) match anywhere. Roman Urdu keywords are included.
+# (name, keywords, answer). Single words match whole words, phrases (with a space) match anywhere.
 INTENTS = [
-    ("greet", ["hi", "hello", "hey", "salam", "assalam", "aoa", "hola"],
-     "Ssssss... Hi! I'm Creepy. Ask me anything about Zeeshan: his skills, projects, education or how to hire him."),
+    ("greet", ["hi", "hello", "hey", "salam", "assalam", "aoa", "hola", "yo"],
+     "Ssssss... Hi! I'm Creepy. Ask me about Zeeshan: his skills, projects, education, or how to hire him."),
 
-    ("creepy", ["creepy", "your name", "who are you", "tum kon", "aap kon"],
+    ("howareyou", ["how are you", "how r u", "kaise ho", "kese ho", "kya haal", "whats up", "what's up", "sup"],
+     "Doing great, only a little explosive. Ask me anything about Zeeshan!"),
+
+    ("creepy", ["creepy", "your name", "who are you", "tum kon", "aap kon", "tera naam", "apka naam"],
      "I'm Creepy, the creeper who lives on this page. I explode... with information about Zeeshan, not TNT."),
 
-    ("about", ["about", "who is zeeshan", "who is he", "introduce", "introduction", "bio", "biodata", "kon hai", "kaun hai", "kon hain"],
+    ("maker", ["who made you", "who built you", "who created you", "are you ai", "are you real", "are you human",
+               "are you a bot", "kisne banaya", "tumhe kisne"],
+     "I'm a small chatbot written in Python for this portfolio, and I run right here in your browser. Zeeshan built me."),
+
+    ("capabilities", ["what can you do", "what do you do", "help", "madad", "kya kar sakte", "commands", "options", "menu"],
+     "I can tell you about Zeeshan's skills, projects (PITC Bill Viewer, SNGPL Gas Bill Viewer, Moto-Repair, YT Manager, Milk Dairy), education, and how to contact or hire him. Just ask!"),
+
+    ("joke", ["joke", "funny", "laugh", "mazak", "lateefa"],
+     ["Why did the creeper fail the exam? He kept blowing it. Ssss... ask me about Zeeshan now!",
+      "I'd tell you a UDP joke, but you might not get it. Ask me about Zeeshan instead!",
+      "Why do Flutter devs love widgets? Everything is one. Even this joke. Now, ask about Zeeshan!"]),
+
+    ("about", ["about", "who is zeeshan", "who is he", "introduce", "introduction", "bio", "biodata", "kon hai", "kaun hai",
+               "kon hain", "tell me about him", "tell me about zeeshan", "profile"],
      "Zeeshan Rafiq is a Flutter app developer and a Software Engineering student at IUB. He builds clean, fast and useful apps for real businesses and real people, both personal projects and paid client work."),
 
-    ("skills", ["skill", "skills", "tech", "stack", "technology", "technologies", "know", "good at", "expertise"],
+    ("skills", ["skill", "skills", "tech", "stack", "technology", "technologies", "know", "good at", "expertise",
+                "tools", "language", "languages", "framework", "frameworks"],
      "Mobile: Flutter, Dart, Android, Windows desktop layouts. Backend and data: Firebase, Firestore, FCM push notifications, SQLite, REST APIs, Dio and web scraping. Tools: Git and GitHub, Python, clean code and AI-assisted development."),
 
     ("flutter", ["flutter", "dart"],
@@ -407,8 +430,8 @@ INTENTS = [
     ("firebase", ["firebase", "firestore", "fcm", "notification", "notifications"],
      "Zeeshan uses Firebase Firestore as a backend and FCM for push notifications. The Milk Dairy system uses both."),
 
-    ("python", ["python", "chatbot", "bot"],
-     "I'm written in Python! A small rule-based bot that runs right here in your browser using Pyodide. Zeeshan also uses Python alongside his Flutter work."),
+    ("python", ["python", "chatbot", "bot", "pyodide"],
+     "I'm written in Python! A small rule-based bot that runs in your browser using Pyodide. Zeeshan also uses Python alongside his Flutter work."),
 
     ("projects", ["project", "projects", "work", "portfolio", "built", "made", "apps", "app", "kaam"],
      "Zeeshan's personal projects: PITC Bill Viewer, SNGPL Gas Bill Viewer and Moto-Repair. Client projects: YT Manager (in progress) and the Milk Dairy dual app system. Ask me about any of them."),
@@ -428,57 +451,121 @@ INTENTS = [
     ("moto", ["moto", "motorcycle", "bike", "repair", "inventory", "pos", "shop"],
      "Moto-Repair is an offline inventory and point-of-sale system for a motorcycle repair and spare parts shop, built with Flutter and SQLite. Code: https://github.com/xeecode/Moto-Repair"),
 
-    ("education", ["education", "study", "studying", "university", "iub", "semester", "degree", "student", "parhta", "parhai"],
+    ("education", ["education", "study", "studying", "university", "iub", "semester", "degree", "student", "college",
+                   "qualification", "parhta", "parhai"],
      "Zeeshan studies BS Software Engineering at The Islamia University of Bahawalpur (IUB), currently in the 5th semester."),
 
-    ("location", ["where", "location", "live", "city", "country", "pakistan", "kahan"],
+    ("location", ["where", "location", "live", "lives", "city", "country", "pakistan", "bahawalpur", "kahan"],
      "Zeeshan is from Pakistan and studies at IUB in Bahawalpur."),
 
-    ("hire", ["hire", "hiring", "freelance", "freelancer", "upwork", "available", "client", "job", "rate", "price", "cost"],
-     "Yes, Zeeshan is open to new projects! You can find him on Upwork (" + UPWORK + ") or email " + EMAIL + "."),
+    ("hire", ["hire", "hiring", "freelance", "freelancer", "available", "client", "job", "rate", "price", "cost", "quote", "budget"],
+     "Yes, Zeeshan is open to new projects! Find him on Upwork (" + UPWORK + ") or email " + EMAIL + " to discuss your idea and budget."),
 
-    ("contact", ["contact", "email", "mail", "reach", "linkedin", "github", "social", "raabta"],
+    # --- contact: one intent per platform so "linkedin" gets the LinkedIn link, "github" the GitHub link, etc.
+    ("linkedin", ["linkedin", "linkdin", "linked"],
+     "Zeeshan's LinkedIn: " + LINKEDIN),
+
+    ("github", ["github", "git", "repo", "repos", "repository", "repositories", "code", "source"],
+     "Zeeshan's GitHub: " + GITHUB + " (all his projects are there)."),
+
+    ("upwork", ["upwork"],
+     "Zeeshan's Upwork profile: " + UPWORK),
+
+    ("email", ["email", "mail", "gmail", "outlook"],
+     "You can email Zeeshan at " + EMAIL + "."),
+
+    ("contact", ["contact", "reach", "social", "socials", "link", "links", "raabta", "connect", "message", "profiles"],
      "Email: " + EMAIL + ". GitHub: " + GITHUB + ". LinkedIn: " + LINKEDIN + ". Upwork: " + UPWORK + "."),
 
-    ("cv", ["cv", "resume"],
-     "You can use the Download CV button at the top of the page."),
+    ("cv", ["cv", "resume", "curriculum"],
+     "Use the Download CV button at the top of the page to get Zeeshan's CV as a PDF."),
 
-    ("thanks", ["thanks", "thank", "thx", "shukriya", "shukria"],
+    ("thanks", ["thanks", "thank", "thx", "shukriya", "shukria", "ty", "great", "nice", "cool", "awesome", "wow"],
      "Anytime! Ssssss... I mean, you're welcome."),
 
-    ("bye", ["bye", "goodbye", "allah hafiz", "khuda hafiz"],
+    ("bye", ["bye", "goodbye", "allah hafiz", "khuda hafiz", "see you", "cya"],
      "Bye! Don't forget to check out the projects before you go."),
 ]
 
-GENERIC = {"about", "projects", "greet", "location"}
+GENERIC = {"about", "projects", "greet", "location", "contact", "capabilities"}
 
-FALLBACK = ("Hmm, I don't know that one yet. Try asking about Zeeshan's skills, projects, "
-            "education, or how to contact him.")
+# Things Creepy knows nothing about on purpose (private info)
+PRIVATE = ["phone", "whatsapp", "address", "age", "old", "salary", "family", "married", "wife", "girlfriend", "religion",
+           "cnic", "birthday", "birth", "father", "mother", "brother", "sister"]
+PRIVATE_ANSWER = ("That's private, so I don't have it. If you need to reach Zeeshan, email " + EMAIL +
+                  " or message him on LinkedIn: " + LINKEDIN)
+
+# Obvious off-topic subjects
+OFFTOPIC = ["weather", "temperature", "football", "cricket", "movie", "movies", "song", "songs", "music", "recipe", "politics",
+            "president", "minister", "election", "bitcoin", "crypto", "stock", "news", "capital", "calculate", "translate",
+            "homework", "essay", "poem", "story", "game", "games", "pubg", "minecraft", "religion", "god", "love", "dating"]
+OFFTOPIC_ANSWERS = [
+    "That's outside my little block of the world. I only know about Zeeshan: his skills, projects, education and how to contact him.",
+    "Hmm, I'm just a creeper with a Zeeshan-shaped brain. Try asking about his projects, skills or how to hire him!",
+    "I'd love to help, but I only know about Zeeshan. Ask me about his skills, projects or education instead.",
+]
+RUDE = ["stupid", "idiot", "dumb", "fuck", "shit", "bakwas", "pagal", "gadha", "bewakoof", "useless"]
+RUDE_ANSWER = "Whoa, easy! Creepers explode when upset. Ask me something about Zeeshan and let's keep it friendly."
+UNCLEAR_ANSWERS = [
+    "Hmm, I didn't get that. Try asking about Zeeshan's skills, projects, education, or how to contact him.",
+    "I'm not sure what you mean. You can ask me things like \"what are his skills?\", \"show me his projects\" or \"how can I hire him?\"",
+    "Ssss... that one went over my head. Ask me about his skills, projects, education, LinkedIn or GitHub!",
+]
+
+# every single-word keyword, used to fix spelling mistakes
+_VOCAB = sorted({kw for _n, kws, _a in INTENTS for kw in kws if " " not in kw and len(kw) >= 4})
 
 
 def _words(text):
     return re.findall(r"[a-z0-9']+", text.lower())
 
 
+def _fix_spelling(words):
+    fixed = []
+    for w in words:
+        if len(w) >= 4 and w not in _VOCAB:
+            m = difflib.get_close_matches(w, _VOCAB, n=1, cutoff=0.82)
+            if m:
+                w = m[0]
+        fixed.append(w)
+    return fixed
+
+
+def _pick(answer):
+    return random.choice(answer) if isinstance(answer, list) else answer
+
+
 def reply(text):
-    text = (text or "").strip()
+    text = (text or "").strip()[:300]
     if not text:
         return "Say something, I won't explode. Probably."
     lowered = text.lower()
-    words = set(_words(text))
-    best_score, best_answer = 0, FALLBACK
+    words = _fix_spelling(_words(text))
+    wordset = set(words)
+    joined = " " + " ".join(words) + " "
+
+    best_score, best_answer = 0, None
     for name, keywords, answer in INTENTS:
         weight = 1 if name in GENERIC else 3  # specific topics beat generic ones
         score = 0
         for kw in keywords:
             if " " in kw:
-                if kw in lowered:
+                if kw in lowered or (" " + kw + " ") in joined:
                     score += weight * 2
-            elif kw in words:
+            elif kw in wordset:
                 score += weight
         if score > best_score:
             best_score, best_answer = score, answer
-    return best_answer
+    if best_answer is not None:
+        return _pick(best_answer)
+
+    if wordset & set(RUDE):
+        return RUDE_ANSWER
+    if wordset & set(PRIVATE):
+        return PRIVATE_ANSWER
+    if wordset & set(OFFTOPIC):
+        return random.choice(OFFTOPIC_ANSWERS)
+    return random.choice(UNCLEAR_ANSWERS)
 </script>
   <script>
 // Creepy: floating creeper chatbot. The brain is chatbot.py, run in-browser with Pyodide.
@@ -658,22 +745,6 @@ def reply(text):
     })();
   </script>
 
-  <script>
-    (function () {
-      var root = document.documentElement, tb = document.getElementById('themeBtn');
-      function label() {
-        var dark = root.getAttribute('data-theme') === 'dark';
-        tb.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-      }
-      label();
-      tb.addEventListener('click', function () {
-        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
-        try { localStorage.setItem('theme', next); } catch (e) {}
-        label();
-      });
-    })();
-  </script>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();

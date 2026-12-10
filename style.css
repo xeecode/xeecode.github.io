@@ -262,57 +262,6 @@ footer {
 }
 
 
-/* ===== Theme toggle button ===== */
-.logo { margin-right: auto; }
-.theme-btn {
-  width: 42px; height: 42px; margin-left: 16px; padding: 8px; flex-shrink: 0;
-  background: var(--paper); color: var(--ink);
-  border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--sh);
-  cursor: pointer; display: flex; align-items: center; justify-content: center;
-}
-.theme-btn svg { width: 100%; height: 100%; }
-.theme-btn:hover { background: var(--acc); color: #0b140c; transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--sh); }
-.theme-btn .ic-sun { display: none; }
-html[data-theme="dark"] .theme-btn .ic-sun { display: block; }
-html[data-theme="dark"] .theme-btn .ic-moon { display: none; }
-@media (max-width: 760px) { .theme-btn { margin-left: 10px; width: 40px; height: 40px; } }
-
-/* ===== Dark mode: "Cave" (near-black green, cream text, creeper green) ===== */
-html[data-theme="dark"] {
-  color-scheme: dark;
-  --ink: #e8efdc; --paper: #111612; --sh: #2e5e34; --sh2: #5fd068;
-  --acc: #5fd068; --mute: #9aa58f; --btn: #2e7d32;
-}
-html[data-theme="dark"] .btn { color: #fff; }
-html[data-theme="dark"] .btn-alt { color: var(--ink); }
-html[data-theme="dark"] .nav nav a.active,
-html[data-theme="dark"] .nav nav a:hover,
-html[data-theme="dark"] .chips span:hover,
-html[data-theme="dark"] .badge { color: #0b140c; }
-html[data-theme="dark"] .cursor { background: var(--acc); }
-html[data-theme="dark"] .tag { color: var(--acc); }
-
-/* Creepy in dark mode */
-html[data-theme="dark"] .creepy-bubble,
-html[data-theme="dark"] .creepy-bubble::before,
-html[data-theme="dark"] .creepy-bubble::after,
-html[data-theme="dark"] .creepy-bubble .d { background: #1b231c; }
-html[data-theme="dark"] .creepy-bubble:hover,
-html[data-theme="dark"] .creepy-bubble:hover::before,
-html[data-theme="dark"] .creepy-bubble:hover::after { background: #222c23; }
-html[data-theme="dark"] .creepy-bubble {
-  box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink), inset 0 -6px 0 0 #263326;
-}
-html[data-theme="dark"] .creepy-bubble .bt b { color: var(--acc); }
-html[data-theme="dark"] .creepy-head { background: #1b231c; color: var(--acc); border-bottom: 4px solid var(--ink); }
-html[data-theme="dark"] .creepy-head button { color: #0b140c; }
-html[data-theme="dark"] .msg.bot { background: #1b231c; }
-html[data-theme="dark"] .msg.me { background: var(--btn); color: #fff; border-color: var(--ink); }
-html[data-theme="dark"] .creepy-suggest button { color: var(--ink); }
-html[data-theme="dark"] .creepy-suggest button:hover { color: #0b140c; background: var(--acc); }
-html[data-theme="dark"] .creepy-form button { background: var(--btn); color: #fff; }
-
-
 /* ===== Brand buttons (GitHub / LinkedIn / Upwork keep their own colours) ===== */
 .btn.brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; }
 .btn.brand svg { width: 22px; height: 22px; flex-shrink: 0; }
