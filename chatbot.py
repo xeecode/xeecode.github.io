@@ -102,7 +102,7 @@ INTENTS = [
      "Email: " + EMAIL + ". GitHub: " + GITHUB + ". LinkedIn: " + LINKEDIN + ". Upwork: " + UPWORK + "."),
 
     ("cv", ["cv", "resume", "curriculum"],
-     "Use the Download CV button at the top of the page to get Zeeshan's CV as a PDF."),
+     "Tap the View My CV button at the top of the page to read Zeeshan's CV right in your browser. You can download the PDF from there too."),
 
     ("thanks", ["thanks", "thank", "thx", "shukriya", "shukria", "ty", "great", "nice", "cool", "awesome", "wow"],
      "Anytime! Ssssss... I mean, you're welcome."),
