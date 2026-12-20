@@ -46,13 +46,16 @@ INTENTS = [
 
     ("skills", ["skill", "skills", "tech", "stack", "technology", "technologies", "know", "good at", "expertise",
                 "tools", "language", "languages", "framework", "frameworks"],
-     "Mobile: Flutter, Dart, Android, Windows desktop layouts. Backend and data: Firebase, Firestore, FCM push notifications, SQLite, REST APIs, Dio and web scraping. Tools: Git and GitHub, Python, clean code and AI-assisted development."),
+     "Mobile: Flutter, Dart, Android, Windows desktop layouts. Backend and data: Firebase, Firestore, FCM push notifications, SQLite, REST APIs, Dio and web scraping. Tools: Git and GitHub, Python, AI integration, clean code and AI-assisted development."),
 
     ("flutter", ["flutter", "dart"],
      "Flutter and Dart are Zeeshan's main tools. He has shipped apps for Android and built proper desktop layouts for Windows, all from one codebase."),
 
     ("firebase", ["firebase", "firestore", "fcm", "notification", "notifications"],
      "Zeeshan uses Firebase Firestore as a backend and FCM for push notifications. The Milk Dairy system uses both."),
+
+    ("ai", ["ai", "artificial", "intelligence", "gemini", "gpt", "llm", "machine"],
+     "Zeeshan integrates AI into his apps. In YT Manager, an AI analyst studies each video in depth and gives actionable suggestions to improve it. He also builds with AI-assisted development."),
 
     ("python", ["python", "chatbot", "bot", "pyodide"],
      "I'm written in Python! A small rule-based bot that runs in your browser using Pyodide. Zeeshan also uses Python alongside his Flutter work."),
@@ -67,7 +70,7 @@ INTENTS = [
      "SNGPL Gas Bill Viewer is live! It checks SNGPL gas bills quickly from just the consumer details, and anyone can download it from GitHub: https://github.com/xeecode/sngpl-gas-bill-viewer"),
 
     ("yt", ["youtube", "yt", "analytics", "channel", "manager"],
-     "YT Manager is an in-progress client project: a dashboard for a YouTube channel that organizes channel data and builds timelines, like a simple YouTube Studio (no uploading)."),
+     "YT Manager is an in-progress client project: a YouTube analytics app for creators. It supports multiple channels, keeps Shorts and long videos separate, shows per-video stats like first-hour views, likes and CTR, and has an AI analyst that studies each video in depth and suggests actionable improvements. Data is stored locally and syncs when online."),
 
     ("dairy", ["dairy", "milk", "doodh", "gawala"],
      "The Milk Dairy Dual App System is a client project with an admin app and a customer app. It covers daily delivery logging, monthly billing, balances, OTP login, push notifications and online receipts."),
