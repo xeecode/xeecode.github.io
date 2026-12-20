@@ -137,13 +137,13 @@
   opacity: 0;
   transform: translateY(10px);
   pointer-events: none;
-  transition: opacity .4s steps(4), transform .4s steps(4);
+  transition: opacity .5s ease, transform .5s cubic-bezier(.22, 1, .36, 1);
   /* notched pixel outline + soft green lip at the bottom */
   box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink),
               inset 0 -6px 0 0 #dcebc9;
 }
-.creepy-bubble.show { opacity: 1; transform: none; pointer-events: auto; animation: bubble-bob 2.4s steps(2) infinite; }
-@keyframes bubble-bob { 50% { transform: translateY(-4px); } }
+.creepy-bubble.show { opacity: 1; transform: none; pointer-events: auto; animation: bubble-bob 3s ease-in-out infinite; }
+@keyframes bubble-bob { 50% { transform: translate3d(0, -5px, 0); } }
 .creepy-bubble:hover { background: #fff; }
 
 /* cloud puffs on top (they cover the top outline where they sit) */
@@ -159,10 +159,6 @@
 .creepy-bubble:hover::before, .creepy-bubble:hover::after { background: #fff; }
 
 .creepy-bubble .bt b { color: var(--btn); font-weight: normal; }
-.creepy-bubble .bt::after {
-  content: ""; display: inline-block; width: .5em; height: .85em; margin-left: 4px;
-  background: var(--acc); vertical-align: -2px; animation: blink 1s steps(1) infinite;
-}
 .creepy-bubble .bx {
   position: absolute; top: 4px; right: 8px;
   font-family: var(--head); font-size: 10px;
@@ -193,14 +189,14 @@
   .creepy-box { left: 10px; right: 10px; bottom: 10px; width: auto; max-width: none;
     height: calc(100vh - 20px); height: min(480px, calc(100dvh - 20px)); }
 }
-@media (prefers-reduced-motion: reduce) { .creepy-bubble.show, .creepy-bubble .bt::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .creepy-bubble.show { animation: none; } }
   </style>
 </head>
 <body>
 
   <!-- ========== NAVBAR ========== -->
   <header class="nav">
-    <a href="#home" class="logo">ZR<span class="blink">_</span></a>
+    <a href="#home" class="logo">Zeeshan Rafiq</a>
     <button class="menu-btn" id="menuBtn" aria-label="Menu">MENU</button>
     <nav id="navLinks">
       <a href="#about">About</a>
@@ -216,7 +212,7 @@
     <!-- ========== HOME ========== -->
     <section id="home" class="hero">
       <div class="hero-text">
-        <p class="tag" id="tag" aria-label="Hello world"><span id="tagText">&gt; HELLO WORLD</span><span class="cursor" aria-hidden="true"></span></p>
+        <p class="tag" id="tag" aria-label="Hello world"><span id="tagText">&gt; HELLO WORLD</span></p>
         <h1>I'm Zeeshan Rafiq</h1>
         <h2>Flutter &amp; App Developer</h2>
         <p class="lead">
@@ -293,37 +289,37 @@
 
       <h3 class="sub">Personal Projects</h3>
       <div class="grid">
-        <article class="card">
-          <h4>PITC Bill Viewer</h4>
+        <article class="card" style="--c: #14532d; --c2: #f59e0b;">
+          <div class="card-head"><h4>PITC Bill Viewer</h4></div>
           <p>A free app to check electricity bills online for Pakistani power companies like MEPCO, LESCO, FESCO and more. Handles the captcha and saves bills for offline viewing.</p>
           <p class="stack">Flutter &bull; Dart</p>
-          <a class="link" href="https://github.com/xeecode/pitc-bill-viewer" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+          <a class="link gh" href="https://github.com/xeecode/pitc-bill-viewer" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>View on GitHub</span></a>
         </article>
-        <article class="card">
-          <h4>SNGPL Gas Bill Viewer</h4>
+        <article class="card" style="--c: #1565c0; --c2: #ffffff;">
+          <div class="card-head"><h4>SNGPL Gas Bill Viewer</h4></div>
           <p>A simple app to check SNGPL gas bills online quickly, just by entering the consumer details. Live now, anyone can download it from GitHub.</p>
           <p class="stack">Flutter &bull; Dart</p>
-          <a class="link" href="https://github.com/xeecode/sngpl-gas-bill-viewer" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+          <a class="link gh" href="https://github.com/xeecode/sngpl-gas-bill-viewer" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>View on GitHub</span></a>
         </article>
-        <article class="card">
-          <h4>Moto-Repair</h4>
+        <article class="card" style="--c: #ea580c; --c2: #1f2937;">
+          <div class="card-head"><h4>Moto-Repair</h4></div>
           <p>An inventory system for a motorcycle repair and spare parts shop, made to help the shopkeeper track stock and repair work.</p>
           <p class="stack">Flutter &bull; Dart &bull; SQLite</p>
-          <a class="link" href="https://github.com/xeecode/Moto-Repair" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+          <a class="link gh" href="https://github.com/xeecode/Moto-Repair" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>View on GitHub</span></a>
         </article>
       </div>
 
       <h3 class="sub">Client Projects</h3>
       <div class="grid">
-        <article class="card">
-          <h4>YT Manager</h4>
+        <article class="card" style="--c: #e52d27; --c2: #ffffff;">
+          <div class="card-head"><h4>YT Manager</h4></div>
           <span class="badge">In Progress</span>
           <p>A dashboard for a client's YouTube channel. It organizes channel data and builds timelines, like a simple YouTube Studio for managing and reviewing the channel (no uploading).</p>
           <p class="stack">Flutter &bull; Dart</p>
           <span class="link muted">Private client project</span>
         </article>
-        <article class="card">
-          <h4>Milk Dairy Dual App System</h4>
+        <article class="card" style="--c: #0f9d8a; --c2: #fef3c7;">
+          <div class="card-head"><h4>Milk Dairy Dual App System</h4></div>
           <span class="badge">Completed</span>
           <p>Two connected apps for a milk dairy. The admin app sets up and manages deliveries. The customer app shows daily milk details, charges, delivery notifications, balance and online receipts.</p>
           <p class="stack">Flutter &bull; Dart &bull; Admin + Customer App</p>
@@ -730,7 +726,7 @@ def reply(text):
       var items = document.querySelectorAll(sel.join(','));
       function delayFor(el) {
         var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
-        el.style.setProperty('--d', (idx % 4) * 0.1 + 's');
+        el.style.setProperty('--d', (idx % 4) * 0.07 + 's');
       }
       if ('IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (es) {
